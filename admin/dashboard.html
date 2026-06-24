@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Dashboard - EngageHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #3b82f6;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 14px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .active {
+            background: #2563eb;
+            color: white !important;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 30px;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar h1 {
+            color: #222;
+        }
+
+        .admin-box {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            color: #222;
+            font-size: 32px;
+        }
+
+        /* CREATE TASK */
+
+        .task-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .task-form h2 {
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .small-text {
+            margin-top: 6px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .create-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .create-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* TASK TABLE */
+
+        .task-list {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .task-list h2 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            color: #666;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+             .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+        }
+
+        .delete-btn {
+
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+
+}
+
+.delete-btn:hover {
+
+    background: #dc2626;
+
+}
+
+/* MOBILE HEADER */
+
+.mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    body{
+        display:block;
+    }
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .menu-btn{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+    }
+
+    /* Sidebar */
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    /* Main */
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:80px 15px 15px;
+    }
+
+    /* Stats */
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .card h2{
+        font-size:26px;
+    }
+
+    /* Topbar */
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    /* Form */
+
+    .task-form,
+    .task-list{
+        padding:20px;
+    }
+
+    .create-btn{
+        width:100%;
+    }
+
+    /* Table */
+
+    .task-list{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:900px;
+    }
+
+}
+
+/* =========================
+   ADMIN NOTICE BOARD
+========================= */
+
+.notice-section{
+    background:#fff;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.notice-section h2{
+    color:#2563eb;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* FORM */
+
+.notice-form{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.notice-form input{
+    width:250px;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+}
+
+.notice-form textarea{
+    flex:1;
+    min-width:300px;
+    min-height:100px;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+    resize:none;
+    outline:none;
+
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    word-break:break-word;
+}
+
+.notice-form input:focus,
+.notice-form textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.notice-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.notice-btn:hover{
+    background:#1d4ed8;
+}
+
+/* NOTICE LIST */
+
+#noticeList{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* NOTICE CARD */
+
+.notice-card{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-left:5px solid #2563eb;
+    border-radius:15px;
+    padding:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+}
+
+/* CONTENT AREA */
+
+.notice-content{
+    flex:1;
+    min-width:0;
+}
+
+.notice-content h3{
+    color:#2563eb;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.notice-content p{
+    color:#4b5563;
+    line-height:1.6;
+
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    word-break:break-word;
+}
+
+.notice-date{
+    color:#9ca3af;
+    font-size:13px;
+    margin-top:10px;
+}
+
+/* DELETE BUTTON */
+
+.delete-notice-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.delete-notice-btn:hover{
+    background:#dc2626;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .notice-form{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .notice-form input,
+    .notice-form textarea{
+        width:100%;
+    }
+
+    .notice-card{
+        flex-direction:column;
+    }
+
+    .delete-notice-btn{
+        width:100%;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            EngageHub
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html" class="active">
+                Dashboard
+            </a>
+
+            <a href="create-task.html">
+                Create Task
+            </a>
+
+            <a href="submissions.html">
+                Submissions
+            </a>
+
+            <a href="payments.html">
+                Payments
+            </a>
+
+            <a href="workers.html">
+                Workers
+            </a>
+
+            <a href="../index.html">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-header">
+
+    <button
+        class="menu-btn"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </button>
+
+    <h2>EngageHub</h2>
+
+</div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <div class="admin-box">
+                Admin Panel
+            </div>
+
+        </div>
+
+        <div class="notice-section">
+
+    <h2>Create Notice</h2>
+
+    <div class="notice-form">
+
+        <input
+            type="text"
+            id="noticeTitle"
+            placeholder="Notice title">
+
+        <textarea
+            id="noticeMessage"
+            placeholder="Write notice here...">
+        </textarea>
+
+        <button
+            class="notice-btn"
+            onclick="createNotice()">
+            Publish Notice
+        </button>
+
+    </div>
+
+    <h2 style="margin-top:30px;">
+    Current Notices
+</h2>
+
+<div id="noticeList"></div>
+
+</div>
+
+
+
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="card">
+
+                <h3>Total Tasks</h3>
+
+                <h2 id="totalTasks">0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Active Workers</h3>
+
+                <h2 id="totalWorkers">0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Total Submissions</h3>
+
+                <h2 id="totalSubmissions">0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Pending Withdrawals</h3>
+
+                <h2 id="pendingWithdrawals">0</h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- CREATE TASK -->
+
+        <div class="task-form">
+
+            <h2>Create New Task</h2>
+
+            <div class="form-group">
+
+                <label>Task Title</label>
+
+                <input type="text" id="title" placeholder="Like Facebook Post">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Task Type</label>
+
+                <select id="taskType">
+
+                    <option value="like">
+                        Like
+                    </option>
+
+                    <option value="comment">
+                        Comment
+                    </option>
+
+                    <option value="share">
+                        Share
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Facebook Post Link</label>
+
+                <input type="text" id="postLink" placeholder="https://facebook.com/...">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Payment Per Worker (Rs)</label>
+
+                <input type="number" id="payment">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Required Workers</label>
+
+                <input type="number" id="requiredWorkers">
+
+            </div>
+
+
+            <button class="create-btn" onclick="createTask()">
+                Create Task
+            </button>
+
+        </div>
+
+
+        <!-- TASK LIST -->
+
+        <div class="task-list">
+
+            <h2>Recent Tasks</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                         <th>Task ID</th>
+
+                        <th>Task Type</th>
+
+                        <th>Post Link</th>
+
+                        <th>Payment</th>
+
+                        <th>Required</th>
+
+                        <th>Completed</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="taskTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="../js/admin-auth.js"></script>
+
+
+    <script>
+
+
+        async function createTask() {
+
+            const title =
+                document.getElementById("title").value;
+
+            const taskType =
+                document.getElementById("taskType").value;
+
+            const postLink =
+                document.getElementById("postLink").value;
+
+            const payment =
+                document.getElementById("payment").value;
+
+            const requiredWorkers =
+                document.getElementById("requiredWorkers").value;
+
+            // const description =
+            //     document.getElementById("description").value;
+
+            if (
+                title === "" ||
+                taskType === "" ||
+                postLink === "" ||
+                payment === "" ||
+                requiredWorkers === ""
+            ) {
+
+                alert("All fields are required");
+                return;
+
+            }
+
+            try {
+                const token =
+    localStorage.getItem("token");
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/tasks/create",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+                                    Authorization:
+                `Bearer ${token}`
+                                    
+                            },
+                            body: JSON.stringify({
+
+                                title,
+                                task_type: taskType,
+                                post_link: postLink,
+                                payment,
+                                required_workers:
+                                    requiredWorkers
+                                // description
+
+                            })
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (result.success) {
+
+                    alert("Task Created Successfully");
+
+                    loadTasks();
+
+                    clearForm();
+
+                } else {
+
+                    alert(
+                        result.message ||
+                        result.error ||
+                        "Failed to create task"
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Server Error");
+
+            }
+
+        }
+
+        async function loadTasks() {
+
+            try {
+
+                const token =
+    localStorage.getItem("token");
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/tasks/all",
+                           {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+                    );
+
+                const result =
+                    await response.json();
+
+                const table =
+                    document.getElementById("taskTable");
+
+                table.innerHTML = "";
+
+                result.data.forEach(task => {
+
+                    table.innerHTML += `
+
+                <tr>
+                    <td>${task.id}</td>
+
+                    <td>${task.task_type}</td>
+
+                    <td>${task.post_link}</td>
+
+                    <td>Rs. ${task.payment}</td>
+
+                    <td>${task.required_workers}</td>
+
+                    <td>${task.completed_workers}</td>
+
+                    <td>
+                        <span class="status">
+                            ${task.status}
+                        </span>
+                    </td>
+
+                    <td>
+
+                     <button
+                        class="delete-btn"
+                         onclick="deleteTask(${task.id})"
+                     >
+                     Delete
+                     </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+                });
+
+                document.getElementById(
+                    "totalTasks"
+                ).innerText =
+                    result.data.length;
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+        async function deleteTask(taskId) {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to delete this task?"
+        );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                `http://localhost:5000/api/tasks/delete/${taskId}`,
+                {
+                    method: "DELETE",
+                    headers: {
+                Authorization: `Bearer ${token}`
+            }
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        loadTasks();
+        loadStats();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server Error");
+
+    }
+
+}
+
+        function clearForm() {
+
+            document.getElementById("title").value = "";
+            document.getElementById("taskType").value = "like";
+            document.getElementById("postLink").value = "";
+            document.getElementById("payment").value = "";
+            document.getElementById("requiredWorkers").value = "";
+            // document.getElementById("description").value = "";
+
+        }
+
+        loadTasks();
+
+        async function loadStats() {
+
+            try {
+
+                const token =
+    localStorage.getItem("token");
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/admin/stats",
+                           {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+                    );
+
+                const result =
+                    await response.json();
+
+                document.getElementById(
+                    "totalWorkers"
+                ).innerText =
+                    result.data.workers;
+
+                document.getElementById(
+                    "totalTasks"
+                ).innerText =
+                    result.data.tasks;
+
+                document.getElementById(
+                    "totalSubmissions"
+                ).innerText =
+                    result.data.submissions;
+
+                document.getElementById(
+                    "pendingWithdrawals"
+                ).innerText =
+                    result.data.withdrawals;
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+        function toggleMenu(){
+
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+
+}
+
+
+async function createNotice() {
+
+    const token =
+        localStorage.getItem("token");
+
+    const title =
+        document.getElementById(
+            "noticeTitle"
+        ).value;
+
+    const message =
+        document.getElementById(
+            "noticeMessage"
+        ).value;
+
+    const response =
+        await fetch(
+            "http://localhost:5000/api/notices/create",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                        "application/json",
+                    Authorization:
+                        `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    title,
+                    message
+                })
+            }
+        );
+
+    const result =
+        await response.json();
+
+    alert(result.message);
+
+    loadAdminNotices();
+}
+
+async function loadAdminNotices() {
+
+    const token =
+        localStorage.getItem("token");
+
+    const response =
+        await fetch(
+            "http://localhost:5000/api/notices/all",
+            {
+                headers: {
+                    Authorization:
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const result =
+        await response.json();
+
+   const list =
+    document.getElementById(
+        "noticeList"
+    );
+
+    list.innerHTML = "";
+result.data.forEach(notice => {
+
+    list.innerHTML += `
+
+        <div class="notice-card">
+
+            <div class="notice-content">
+
+                <h3>
+                    ${notice.title}
+                </h3>
+
+                <p>
+                    ${notice.message}
+                </p>
+
+                <div class="notice-date">
+                    ${new Date(
+                        notice.created_at
+                    ).toLocaleDateString()}
+                </div>
+
+            </div>
+
+            <button
+                class="delete-notice-btn"
+                onclick="deleteNotice(${notice.id})">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    `;
+
+});
+
+}
+
+async function deleteNotice(id) {
+
+    const token =
+        localStorage.getItem("token");
+
+    await fetch(
+        `http://localhost:5000/api/notices/delete/${id}`,
+        {
+            method: "DELETE",
+            headers: {
+                Authorization:
+                    `Bearer ${token}`
+            }
+        }
+    );
+
+    loadAdminNotices();
+}
+
+loadAdminNotices();
+
+        loadStats();
+
+    </script>
+
+</body>
+
+</html>

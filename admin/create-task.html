@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - EngageHub</title>
+
+    <style>
+
+          /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #3b82f6;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 14px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .active {
+            background: #2563eb;
+            color: white !important;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            padding:30px;
+        }
+
+        .container{
+               max-width:700px;
+    margin-left:300px;
+    margin-right:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#1877f2;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0d5fd9;
+        }
+
+        .mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    body{
+        padding:0;
+    }
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .menu-btn{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+        width:auto;
+        padding:0;
+    }
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .container{
+        margin:80px 15px 15px;
+        max-width:none;
+        width:auto;
+        padding:20px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    input,
+    select{
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+    </style>
+
+</head>
+<body>
+
+
+    
+    <div class="sidebar">
+
+        <div class="logo">
+            EngageHub
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html" >
+                Dashboard
+            </a>
+
+            <a href="create-task.html" class="active">
+                Create Task
+            </a>
+
+            <a href="submissions.html">
+                Submissions
+            </a>
+
+            <a href="payments.html">
+                Payments
+            </a>
+
+            <a href="workers.html">
+                Workers
+            </a>
+
+            <a href="../index.html">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-header">
+
+    <button
+        class="menu-btn"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </button>
+
+    <h2>EngageHub</h2>
+
+</div>
+
+
+    <div class="container">
+
+        <h1>Create New Task</h1>
+
+        <div class="form-group">
+            <label>Task Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="Like Facebook Post"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Task Type</label>
+
+            <select id="taskType">
+
+                <option value="like">
+                    Like
+                </option>
+
+                <option value="comment">
+                    Comment
+                </option>
+
+                <option value="share">
+                    Share
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+            <label>Facebook Post Link</label>
+
+            <input
+                type="text"
+                id="postLink"
+                placeholder="https://facebook.com/..."
+            >
+
+        </div>
+
+        <div class="form-group">
+            <label>Payment Per Worker (Rs)</label>
+
+            <input
+                type="number"
+                id="payment"
+            >
+
+        </div>
+
+        <div class="form-group">
+            <label>Required Workers</label>
+
+            <input
+                type="number"
+                id="requiredWorkers"
+            >
+
+        </div>
+
+        <button onclick="createTask()">
+            Create Task
+        </button>
+
+    </div>
+
+    <script src="../js/admin-auth.js"></script>
+
+    <script>
+
+        async function createTask(){
+
+            const title =
+                document.getElementById("title").value;
+
+            const task_type =
+                document.getElementById("taskType").value;
+
+            const post_link =
+                document.getElementById("postLink").value;
+
+            const payment =
+                document.getElementById("payment").value;
+
+            const required_workers =
+                document.getElementById("requiredWorkers").value;
+
+            try{
+
+           const token =
+    localStorage.getItem("token");
+
+const response = await fetch(
+    "http://localhost:5000/api/tasks/create",
+    {
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json",
+
+            Authorization:
+                `Bearer ${token}`
+        },
+
+        body: JSON.stringify({
+            title,
+            task_type,
+            post_link,
+            payment,
+            required_workers
+        })
+    }
+);
+
+                const result =
+                    await response.json();
+
+                if(result.success){
+
+                    alert(
+                        "Task Created Successfully!"
+                    );
+
+                    window.location.href =
+                        "dashboard.html";
+
+                }else{
+
+                    alert(result.message);
+
+                }
+
+            }catch(error){
+
+                console.error(error);
+
+                alert(
+                    "Server Error"
+                );
+
+            }
+
+        }
+
+        function toggleMenu(){
+
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+
+}
+
+    </script>
+
+</body>
+</html>

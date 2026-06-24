@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Wallet - EngageHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 40px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .menu a:hover {
+            background: #1f2937;
+        }
+
+        .active {
+            background: #2563eb;
+            color: white !important;
+        }
+
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+        }
+
+        .card h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .history {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .approved {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .withdraw-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .withdraw-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width:900px) {
+
+            .sidebar {
+                   left:-260px;
+        transition:0.3s;
+        z-index:999;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .mobile-header button{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+    }
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:80px 15px 15px;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            EngageHub
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="tasks.html">My Tasks</a>
+
+            <a href="wallet.html" class="active">
+                Wallet
+            </a>
+
+            <a href="withdraw.html">
+                Withdraw
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="../index.html">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-header">
+
+    <button onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <h2>EngageHub</h2>
+
+</div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>My Wallet</h1>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Available Balance</h3>
+
+                <div class="amount" id="balance">
+                    Rs. 0
+                </div>
+
+            </div>
+
+            <!-- <div class="card">
+
+                <h3>Total Earned</h3>
+
+                <div class="amount" id="totalEarned">
+                    Rs. 0
+                </div>
+
+            </div> -->
+
+        </div>
+
+        <div class="history">
+
+            <h2>Earnings History</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+
+                </tbody>
+
+            </table>
+
+            <a href="withdraw.html" class="withdraw-btn">
+                Request Withdrawal
+            </a>
+
+        </div>
+
+    </div>
+
+<script src="../js/worker-auth.js"></script>
+
+<script>
+
+async function loadWallet() {
+
+    try {
+
+        const currentUser =
+            JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+        if (!currentUser) {
+
+            alert("Please login first");
+
+            window.location.href =
+                "../login.html";
+
+            return;
+
+        }
+
+        // Load Wallet Balance
+
+        const token =
+    localStorage.getItem("token");
+        const walletResponse =
+            await fetch(
+                "http://localhost:5000/api/wallet/me",
+                    {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+            );
+
+        const walletResult =
+            await walletResponse.json();
+
+        document.getElementById("balance").innerText =
+            `Rs. ${walletResult.balance}`;
+
+        // Load Submissions
+
+
+        const submissionResponse =
+    await fetch(
+        "http://localhost:5000/api/submissions/wallet/me",
+       { headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+    );
+
+        const submissionResult =
+            await submissionResponse.json();
+
+const approvedSubmissions =
+    submissionResult.data;
+        let totalEarned = 0;
+
+        const historyTable =
+            document.getElementById(
+                "historyTable"
+            );
+
+        historyTable.innerHTML = "";
+
+        if (approvedSubmissions.length === 0) {
+
+            historyTable.innerHTML = `
+
+                <tr>
+
+                    <td colspan="3" class="empty">
+                        No earnings yet.
+                    </td>
+
+                </tr>
+
+            `;
+
+        } else {
+
+            approvedSubmissions.forEach(
+                submission => {
+
+                    totalEarned +=
+                        Number(submission.payment);
+
+                    historyTable.innerHTML += `
+
+                        <tr>
+
+                            <td>
+                                ${submission.task_id}
+                            </td>
+
+                            <td>
+                                Rs. ${submission.payment}
+                            </td>
+
+                            <td>
+
+                                <span class="approved">
+
+                                    Approved
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }
+            );
+
+        }
+
+        // document.getElementById(
+        //     "totalEarned"
+        // ).innerText =
+        //     `Rs. ${totalEarned}`;
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to load wallet");
+
+    }
+
+}
+
+function toggleMenu(){
+
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+
+}
+
+loadWallet();
+
+</script>
+
+</body>
+
+</html>

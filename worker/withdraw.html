@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw Request - EngageHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 40px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .menu a:hover {
+            background: #1f2937;
+        }
+
+        .active {
+            background: #2563eb;
+            color: white !important;
+        }
+
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.05);
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.05);
+        }
+
+        .balance-box {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .history {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media(max-width:900px){
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:80px 15px 15px;
+    }
+
+    .topbar{
+        padding:15px;
+    }
+
+    .topbar h1{
+        font-size:24px;
+    }
+
+    .form-container{
+        padding:20px;
+    }
+
+    .balance-box{
+        font-size:16px;
+    }
+
+    input{
+        font-size:16px;
+    }
+
+    .btn{
+        font-size:15px;
+        padding:12px;
+    }
+
+    /* Table responsive */
+    .history{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:500px;
+    }
+
+}
+
+.mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .mobile-header button{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">EngageHub</div>
+
+        <div class="menu">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="tasks.html">My Tasks</a>
+
+            <a href="wallet.html">Wallet</a>
+
+            <a href="withdraw.html" class="active">
+                Withdraw
+            </a>
+
+            <a href="profile.html">Profile</a>
+
+            <a href="../index.html">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-header">
+
+    <button onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <h3>EngageHub</h3>
+
+</div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Withdraw Request</h1>
+        </div>
+
+        <div class="form-container">
+
+            <div class="balance-box">
+                Available Balance:
+                <span id="balance">Rs. 0</span>
+            </div>
+
+            <form id="withdrawForm">
+
+                <div class="form-group">
+                    <label>Amount (Rs.)</label>
+                    <input type="number" id="amount" required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Request Withdrawal
+                </button>
+
+            </form>
+
+            <div class="history">
+
+                <h2>Withdrawal History</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="withdrawTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="../js/worker-auth.js"></script>
+
+<script>
+
+let currentUser;
+let currentBalance = 0;
+
+async function loadData() {
+
+    try {
+
+        currentUser =
+            JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+        if (!currentUser) {
+
+            alert("Please login first");
+
+            window.location.href =
+                "../login.html";
+
+            return;
+
+        }
+
+        // Load Wallet
+        const token =
+    localStorage.getItem("token");
+        const walletResponse =
+            await fetch(
+                "http://localhost:5000/api/wallet/me",
+                    {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+            );
+
+        const walletResult =
+            await walletResponse.json();
+
+        currentBalance =
+            Number(walletResult.balance || 0);
+
+        document.getElementById("balance").innerText =
+            `Rs. ${currentBalance}`;
+
+        // Load Withdraw History
+        
+        const response =
+            await fetch(
+                `http://localhost:5000/api/withdraw/user/${currentUser.id}`,
+                 {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+            );
+
+        const result =
+            await response.json();
+
+        const requests = result.data;
+
+        const table =
+            document.getElementById(
+                "withdrawTable"
+            );
+
+        table.innerHTML = "";
+
+        if (requests.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="3">
+                        No withdrawal requests yet
+                    </td>
+                </tr>
+            `;
+
+        } else {
+
+            requests.forEach(request => {
+
+                table.innerHTML += `
+
+                    <tr>
+
+                        <td>
+                            ${new Date(
+                                request.created_at
+                            ).toLocaleString()}
+                        </td>
+
+                        <td>
+                            Rs. ${request.amount}
+                        </td>
+
+                        <td>
+
+                            <span class="${
+                                request.status === "Approved"
+                                ? "paid"
+                                : "pending"
+                            }">
+
+                                ${request.status}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            });
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+document.getElementById("withdrawForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const amount =
+        Number(
+            document.getElementById("amount").value
+        );
+
+    if(amount <= 0){
+
+        alert("Invalid amount");
+        return;
+
+    }
+
+    if(amount > currentBalance){
+
+        alert("Insufficient balance");
+        return;
+
+    }
+
+    try{
+
+        // Get user details from database
+
+
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                "http://localhost:5000/api/withdraw/request",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json",
+                        Authorization:
+                `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        amount
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        document
+            .getElementById("withdrawForm")
+            .reset();
+
+        loadData();
+
+    }catch(error){
+
+        console.error(error);
+
+        alert("Server Error");
+
+    }
+
+});
+
+function toggleMenu(){
+
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+
+}
+
+loadData();
+
+</script>
+
+</body>
+
+</html>

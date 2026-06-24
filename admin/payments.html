@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Payments - EngageHub</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            display:flex;
+        }
+
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:#111827;
+            color:white;
+            padding:30px 20px;
+            position:fixed;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#3b82f6;
+            margin-bottom:40px;
+        }
+
+        .menu{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .menu a{
+            text-decoration:none;
+            color:#d1d5db;
+            padding:14px;
+            border-radius:10px;
+        }
+
+        .menu a:hover{
+            background:#1f2937;
+        }
+
+        .active{
+            background:#2563eb;
+            color:white !important;
+        }
+
+        .main{
+            margin-left:260px;
+            width:calc(100% - 260px);
+            padding:30px;
+        }
+
+        .topbar{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,.05);
+        }
+
+        .table-container{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.05);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            padding:12px;
+            border-bottom:1px solid #eee;
+            text-align:left;
+        }
+
+        th{
+            background:#f8fafc;
+        }
+
+        .pending{
+            background:#fef3c7;
+            color:#92400e;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:bold;
+        }
+
+        .paid{
+            background:#dcfce7;
+            color:#166534;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:bold;
+        }
+
+        .pay-btn{
+            background:#16a34a;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .done-btn{
+            background:#9ca3af;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            border-radius:8px;
+        }
+
+        .pay-btn {
+
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+
+}
+
+.pay-btn:hover {
+
+    background: #16a34a;
+
+}
+
+.reject-btn {
+
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+
+}
+
+.reject-btn:hover {
+
+    background: #dc2626;
+
+}
+
+.mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .mobile-header button{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+    }
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:80px 15px 15px;
+    }
+
+    .table-container{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:1000px;
+    }
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            EngageHub
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html" >
+                Dashboard
+            </a>
+
+            <a href="create-task.html">
+                Create Task
+            </a>
+
+            <a href="submissions.html">
+                Submissions
+            </a>
+
+            <a href="payments.html" class="active">
+                Payments
+            </a>
+
+            <a href="workers.html">
+                Workers
+            </a>
+
+            <a href="../index.html">
+                Logout
+            </a>
+        </div>
+
+    </div>
+
+    <div class="mobile-header">
+    <button onclick="toggleMenu()">☰</button>
+    <h2>Payments</h2>
+</div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Withdrawal Requests</h1>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Worker</th>
+                        <th>Amount</th>
+                        <th>Bank</th>
+                        <th>Branch</th>
+                        <th>Account Holder</th>
+                        <th>Account Number</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="../js/admin-auth.js"></script>
+
+   <script>
+
+async function loadPayments() {
+
+    try {
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                "http://localhost:5000/api/withdraw/all",
+             {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+            );
+
+        const result =
+            await response.json();
+
+        const requests = result.data;
+
+        const table =
+            document.getElementById("paymentTable");
+
+        table.innerHTML = "";
+
+        requests.forEach(request => {
+
+            let actionButton = "-";
+
+            if (request.status === "Pending") {
+
+                actionButton = `
+
+                    <button
+                        class="pay-btn"
+                        onclick="approveWithdrawal(${request.id})">
+                        Approve
+                    </button>
+
+                      <button
+                    class="reject-btn"
+                    onclick="rejectWithdrawal(${request.id})">
+                     Reject
+                    </button>
+
+                `;
+
+            }
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>${request.user_id}</td>
+
+                    <td>Rs. ${request.amount}</td>
+
+                    <td>${request.bank_name || "-"}</td>
+
+                    <td>${request.branch_name || "-"}</td>
+
+                    <td>${request.account_holder || "-"}</td>
+
+                    <td>${request.account_number || "-"}</td>
+
+                    <td>
+                        ${new Date(
+                            request.created_at
+                        ).toLocaleString()}
+                    </td>
+
+                    <td>
+
+                        <span class="${
+                            request.status === "Approved"
+                            ? "paid"
+                            : "pending"
+                        }">
+
+                            ${request.status}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        ${actionButton}
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to load payments");
+
+    }
+
+}
+
+async function approveWithdrawal(id) {
+
+    try {
+
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                `http://localhost:5000/api/withdraw/approve/${id}`,
+                {
+                    method: "POST",
+                     headers: {
+                Authorization: `Bearer ${token}`
+            }
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        loadPayments();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server Error");
+
+    }
+
+}
+
+async function rejectWithdrawal(id) {
+
+    try {
+
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                `http://localhost:5000/api/withdraw/reject/${id}`,
+                {
+                    method: "POST",
+                    headers: {
+                Authorization: `Bearer ${token}`
+            }
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        loadPayments();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server Error");
+
+    }
+
+}
+
+
+function toggleMenu(){
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+}
+
+loadPayments();
+
+</script>
+
+</body>
+
+</html>

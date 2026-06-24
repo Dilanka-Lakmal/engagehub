@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Tasks - EngageHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:#111827;
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:40px;
+    color:#3b82f6;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#d1d5db;
+    padding:14px;
+    border-radius:10px;
+}
+
+.menu a:hover{
+    background:#1f2937;
+}
+
+.active{
+    background:#2563eb;
+    color:white !important;
+}
+
+.main{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:30px;
+}
+
+.topbar{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.topbar h1{
+    color:#222;
+}
+
+.tasks-container{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#f8fafc;
+}
+
+.status-started{
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.status-pending{
+    background:#fef3c7;
+    color:#92400e;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.status-approved{
+    background:#dcfce7;
+    color:#166534;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.done-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.done-btn:hover{
+    background:#1d4ed8;
+}
+
+.waiting-btn{
+    background:#9ca3af;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+.no-task{
+    text-align:center;
+    padding:30px;
+    color:#666;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+           left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .main{
+        width:100%;
+        margin-left:0;
+        padding:80px 15px 15px;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+
+     .topbar{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+}
+
+.mobile-header{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        background:#111827;
+        color:white;
+        padding:15px;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:1000;
+    }
+
+    .mobile-header button{
+        background:none;
+        border:none;
+        color:white;
+        font-size:28px;
+        cursor:pointer;
+    }
+
+    .sidebar{
+        left:-260px;
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:80px 15px 15px;
+    }
+
+}
+
+.status-rejected{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.status-approved{
+    background:#dcfce7;
+    color:#166534;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.status-started{
+    background:#dbeafe;
+    color:#1e40af;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.status-pending{
+    background:#fef3c7;
+    color:#92400e;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        EngageHub
+    </div>
+
+    <div class="menu">
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="tasks.html" class="active">
+            Tasks
+        </a>
+
+        <a href="wallet.html">
+            Wallet
+        </a>
+
+        <a href="withdraw.html">
+            Withdraw
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+
+        <a href="../index.html">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="mobile-header">
+
+    <button onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <h2>EngageHub</h2>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>My Tasks</h1>
+    </div>
+
+    <div class="tasks-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Task ID</th>
+                    <th>Facebook Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="taskTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/worker-auth.js"></script>
+
+<script>
+
+let currentUser;
+
+async function loadTasks() {
+
+    try {
+
+        currentUser =
+            JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                `http://localhost:5000/api/submissions/worker/${currentUser.id}`,
+                  {
+        headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+    }
+            );
+
+        const result =
+            await response.json();
+
+        // const submissions = result.data;    
+
+       const submissions =
+    result.data.filter(
+        submission =>
+            submission.worker_id === currentUser.id &&
+            submission.worker_hidden !== true
+    );
+
+        const table =
+            document.getElementById("taskTable");
+
+        table.innerHTML = "";
+
+        if (submissions.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="4">
+                        No tasks found
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        submissions.forEach(submission => {
+
+            let statusClass = "";
+
+            if (submission.status === "Started") {
+
+                statusClass = "status-started";
+
+            }
+            else if (
+                submission.status === "Completed"
+            ) {
+
+                statusClass = "status-pending";
+
+            }
+            else if (
+                submission.status === "Rejected"
+            ) {
+
+                statusClass = "status-rejected";
+
+            }
+            else {
+
+                statusClass = "status-approved";
+
+            }
+
+            let actionButton = "-";
+
+            actionButton = `
+    <button
+        class="done-btn"
+        onclick="deleteTask(${submission.id})">
+        Delete
+    </button>
+`;
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${submission.task_id}
+                    </td>
+
+                    <td>
+                        ${submission.facebook_name}
+                    </td>
+
+                    <td>
+                        <span class="${statusClass}">
+                            ${submission.status}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${actionButton}
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+async function deleteTask(submissionId) {
+
+    try {
+
+        const token =
+    localStorage.getItem("token");
+        const response =
+            await fetch(
+                `http://localhost:5000/api/submissions/worker/${submissionId}`,
+                {
+                    method: "DELETE",
+                    headers: {
+            Authorization:
+                `Bearer ${token}`
+        }
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        loadTasks();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server Error");
+
+    }
+
+}
+
+function toggleMenu(){
+
+    document
+        .querySelector(".sidebar")
+        .classList
+        .toggle("show");
+
+}
+
+loadTasks();
+
+</script>
+
+</body>
+</html>
