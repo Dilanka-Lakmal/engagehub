@@ -327,7 +327,7 @@
     localStorage.getItem("token");
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/workers/all",
+                        "https://engagehub-6cui.onrender.com/api/workers/all",
                         {
         headers: {
             Authorization:
@@ -506,7 +506,7 @@
     localStorage.getItem("token");
                 const response =
                     await fetch(
-                         `http://localhost:5000/api/workers/${id}`,
+                         `https://engagehub-6cui.onrender.com/api/workers/${id}`,
                         {
                             method:
                                 "DELETE",

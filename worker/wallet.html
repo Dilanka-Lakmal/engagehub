@@ -277,15 +277,7 @@
 
             </div>
 
-            <!-- <div class="card">
 
-                <h3>Total Earned</h3>
-
-                <div class="amount" id="totalEarned">
-                    Rs. 0
-                </div>
-
-            </div> -->
 
         </div>
 
@@ -347,7 +339,7 @@ async function loadWallet() {
     localStorage.getItem("token");
         const walletResponse =
             await fetch(
-                "http://localhost:5000/api/wallet/me",
+                "https://engagehub-6cui.onrender.com/api/wallet/me",
                     {
         headers: {
             Authorization:
@@ -367,7 +359,7 @@ async function loadWallet() {
 
         const submissionResponse =
     await fetch(
-        "http://localhost:5000/api/submissions/wallet/me",
+        "https://engagehub-6cui.onrender.com/api/submissions/wallet/me",
        { headers: {
             Authorization:
                 `Bearer ${token}`
@@ -441,11 +433,6 @@ const approvedSubmissions =
             );
 
         }
-
-        // document.getElementById(
-        //     "totalEarned"
-        // ).innerText =
-        //     `Rs. ${totalEarned}`;
 
     } catch (error) {
 

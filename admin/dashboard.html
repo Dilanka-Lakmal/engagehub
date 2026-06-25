@@ -852,7 +852,7 @@
     localStorage.getItem("token");
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/tasks/create",
+                        "https://engagehub-6cui.onrender.com/api/tasks/create",
                         {
                             method: "POST",
                             headers: {
@@ -915,7 +915,7 @@
     localStorage.getItem("token");
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/tasks/all",
+                        "https://engagehub-6cui.onrender.com/api/tasks/all",
                            {
         headers: {
             Authorization:
@@ -1001,7 +1001,7 @@
     localStorage.getItem("token");
         const response =
             await fetch(
-                `http://localhost:5000/api/tasks/delete/${taskId}`,
+                `https://engagehub-6cui.onrender.com/api/tasks/delete/${taskId}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -1049,7 +1049,7 @@
     localStorage.getItem("token");
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/admin/stats",
+                        "https://engagehub-6cui.onrender.com/api/admin/stats",
                            {
         headers: {
             Authorization:
@@ -1116,7 +1116,7 @@ async function createNotice() {
 
     const response =
         await fetch(
-            "http://localhost:5000/api/notices/create",
+            "https://engagehub-6cui.onrender.com/api/notices/create",
             {
                 method: "POST",
                 headers: {
@@ -1147,7 +1147,7 @@ async function loadAdminNotices() {
 
     const response =
         await fetch(
-            "http://localhost:5000/api/notices/all",
+            "https://engagehub-6cui.onrender.com/api/notices/all",
             {
                 headers: {
                     Authorization:
@@ -1211,7 +1211,7 @@ async function deleteNotice(id) {
         localStorage.getItem("token");
 
     await fetch(
-        `http://localhost:5000/api/notices/delete/${id}`,
+        `https://engagehub-6cui.onrender.com/api/notices/delete/${id}`,
         {
             method: "DELETE",
             headers: {

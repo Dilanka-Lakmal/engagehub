@@ -271,7 +271,7 @@ async function loadProfile() {
     localStorage.getItem("token");
         const response =
             await fetch(
-                `http://localhost:5000/api/auth/user/${currentUser.id}`,
+                `https://engagehub-6cui.onrender.com/api/auth/user/${currentUser.id}`,
                  {
         headers: {
             Authorization:
@@ -327,7 +327,7 @@ async function saveProfile() {
     localStorage.getItem("token");
         const response =
             await fetch(
-                `http://localhost:5000/api/auth/user/${currentUser.id}`,
+                `https://engagehub-6cui.onrender.com/api/auth/user/${currentUser.id}`,
                 {
                     method: "PUT",
                     headers: {

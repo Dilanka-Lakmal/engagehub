@@ -307,7 +307,7 @@ async function loadPayments() {
     localStorage.getItem("token");
         const response =
             await fetch(
-                "http://localhost:5000/api/withdraw/all",
+                "https://engagehub-6cui.onrender.com/api/withdraw/all",
              {
         headers: {
             Authorization:
@@ -416,7 +416,7 @@ async function approveWithdrawal(id) {
     localStorage.getItem("token");
         const response =
             await fetch(
-                `http://localhost:5000/api/withdraw/approve/${id}`,
+                `https://engagehub-6cui.onrender.com/api/withdraw/approve/${id}`,
                 {
                     method: "POST",
                      headers: {
@@ -450,7 +450,7 @@ async function rejectWithdrawal(id) {
     localStorage.getItem("token");
         const response =
             await fetch(
-                `http://localhost:5000/api/withdraw/reject/${id}`,
+                `https://engagehub-6cui.onrender.com/api/withdraw/reject/${id}`,
                 {
                     method: "POST",
                     headers: {

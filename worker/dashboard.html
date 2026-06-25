@@ -660,7 +660,7 @@ async function loadTasks() {
         const token =
     localStorage.getItem("token");
         const response = await fetch(
-            "http://localhost:5000/api/tasks/all",
+            "https://engagehub-6cui.onrender.com/api/tasks/all",
               {
         headers: {
             Authorization:
@@ -728,7 +728,7 @@ async function startTask(taskId) {
     localStorage.getItem("token");
 
 const response = await fetch(
-    "http://localhost:5000/api/submissions/start",
+    "https://engagehub-6cui.onrender.com/api/submissions/start",
     {
         method: "POST",
         headers: {
@@ -790,7 +790,7 @@ async function loadWallet() {
     localStorage.getItem("token");
         const response =
             await fetch(
-                "http://localhost:5000/api/wallet/me",
+                "https://engagehub-6cui.onrender.com/api/wallet/me",
                  {
            
             headers: {
@@ -834,7 +834,7 @@ async function loadWorkerStats() {
     localStorage.getItem("token");
         const response =
             await fetch(
-                "http://localhost:5000/api/submissions/mine",
+                "https://engagehub-6cui.onrender.com/api/submissions/mine",
                 {
         headers: {
             Authorization:
@@ -889,7 +889,7 @@ async function loadNotices() {
 
         const response =
             await fetch(
-                "http://localhost:5000/api/notices/all",
+                "https://engagehub-6cui.onrender.com/api/notices/all",
                 {
                     headers: {
                         Authorization:
